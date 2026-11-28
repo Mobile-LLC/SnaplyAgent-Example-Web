@@ -24,8 +24,14 @@ Snaply.on({
   onDenied: () => say("You declined the request."),
   onExpired: () => say("The request expired."),
   onError: (error) => say(`Snaply error: ${error.message}`),
+  onLiveView: (active) => say(active ? "Support is watching this page live." : "Live view ended."),
   onLiveEnded: () => say("Live session ended."),
 });
+
+//    Is support watching or driving this page right now? Ask before anything you would rather not show
+//    or do meanwhile (SDK 2.46.0 and later):
+//
+//      if (Snaply.isLiveViewActive || Snaply.isRemoteControlActive) { /* hold it back */ }
 
 // 2. What the person reads out to an agent so support can find this browser.
 document.getElementById("show-code").addEventListener("click", () => Snaply.showSupportCode());
