@@ -2,8 +2,18 @@
 
 A complete, runnable integration of the Snaply Agent web SDK. Clone it, drop in your key, run it.
 
-The whole integration is in [`src/main.js`](src/main.js) — about fifteen lines. Everything else is a
-pretend checkout, there so the SDK has something realistic to capture.
+The whole integration is in [`src/main.js`](src/main.js) — under a hundred short lines. Everything else
+is a pretend checkout, there so the SDK has something realistic to capture.
+
+It calls every public part of the SDK, each from a button or a callback on the page:
+
+- `init` with a `language`, the `redaction` look (`color`, `label`, `labelColor`) and the Messages `color`
+- every callback in `Snaply.on`, including `onRemoteControl`, `onLiveEnded` and `onMessagesUnread`
+- `isLiveViewActive` and `isRemoteControlActive`
+- `identify` (with the place for `identitySignature`) and `reset`
+- `setLanguage`, `showSupportCode`, `supportCode`, `stop`
+- `openMessages`, `messagesElement` and `messagesUnread` and `onMessagesUnread`
+- the error's `code` and `status`, read from `SnaplyError`
 
 ## Run it
 
